@@ -1,0 +1,522 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-image: radial-gradient(circle at 50% 0%, #1e1830 0%, #0b0b12 50%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    padding-bottom: 40px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+/* Кастомний скролбар (смуга прокрутки) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0b0b12;
+}
+::-webkit-scrollbar-thumb {
+    background: #2c2540;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #7b5cff;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: #1b1729;
+    border-bottom: 1px solid #2c2540;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav a {
+    color: #c9c1ea;
+}
+
+.nav a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.card {
+    background: #14101d;
+    border-radius: 12px;
+    border: 1px solid rgba(123, 92, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #14101d;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(123, 92, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #7b5cff;
+    box-shadow: 0 10px 25px rgba(123, 92, 255, 0.2);
+    background: #1a1525;
+}
+
+.card-image-wrapper {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.feature-card:hover .card-image-wrapper img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    color: #fff;
+}
+
+.card-content p {
+    margin: 0;
+    font-size: 14px;
+    color: #a099b0;
+    line-height: 1.4;
+}
+
+.hero-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Збільшено відступи для простору */
+    padding: 60px 50px; 
+    margin-bottom: 50px;
+    
+    /* ГЛИБШИЙ І БІЛЬШ СКЛАДНИЙ ФОН: Градієнт + Мерехтіння + Текстура */
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(123, 92, 255, 0.05) 0%, rgba(0,0,0,0) 40%),
+        radial-gradient(circle at 90% 80%, rgba(74, 222, 128, 0.03) 0%, rgba(0,0,0,0) 40%),
+        linear-gradient(135deg, rgba(20, 16, 29, 0.98) 0%, rgba(11, 11, 18, 0.98) 100%), 
+        url('../assets/img/fon.jpg') center/cover;
+    
+    border-radius: 20px; /* Більш закруглені кути */
+    border: 1px solid rgba(123, 92, 255, 0.25); /* Трішки яскравіша рамка */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7); /* Глибша тінь */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Створення динамічного мерехтіння на фоні */
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(123, 92, 255, 0.1) 0%, rgba(0,0,0,0) 70%);
+    animation: fireMeteors 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fireMeteors {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ПОКРАЩЕНИЙ СТИЛЬ ЛОГОТИПА НА БАНЕРІ */
+.hero-title {
+    font-size: 54px; /* Ще більший */
+    font-weight: 900; /* Наджорсткий */
+    margin: 0 0 16px 0;
+    letter-spacing: 2px;
+    text-transform: uppercase; /* Все великими літерами для масивності */
+    
+    /* Градієнт на самому тексті назви! */
+    background: linear-gradient(135deg, #fff 0%, #c3bbdf 50%, #fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+.hero-title .highlight {
+    color: #7b5cff;
+    -webkit-text-fill-color: #7b5cff; /* Залишаємо фіолетовим */
+}
+
+.hero-subtitle {
+    font-size: 19px; /* Трохи більший текст */
+    color: #a099b0;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+}
+
+/* Кнопки більші та з ефектом блиску */
+.btn-lg {
+    padding: 16px 32px;
+    font-size: 17px;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary.btn-lg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+    transition: all 0.5s ease;
+}
+
+.btn-primary.btn-lg:hover::after {
+    left: 100%;
+}
+
+/* ПОКРАЩЕНА КАРТКА БАЛАНСУ */
+.hero-balance-card {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px 40px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    backdrop-filter: blur(15px); /* Ще сильніше розмиття */
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.hero-balance-card:hover {
+    transform: scale(1.03); /* Легке збільшення при наведенні */
+    border-color: #4ade80; /* Підсвічування зеленим */
+    box-shadow: 0 15px 40px rgba(74, 222, 128, 0.2);
+}
+
+.balance-label {
+    display: block;
+    font-size: 15px;
+    color: #b0a8cf;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.balance-amount {
+    display: block;
+    font-size: 42px; /* Ще більше цифри */
+    font-weight: 900;
+    color: #4ade80;
+    text-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7b5cff 0%, #5b3fe5 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(123, 92, 255, 0.4);
+}
+
+.btn-secondary {
+    background: #302744;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #3d315b;
+}
+
+.btn-lg {
+    padding: 14px 28px;
+    font-size: 16px;
+}
+
+input, select {
+    width: 100%;
+    background: #1b1729;
+    border: 1px solid #3d315b;
+    border-radius: 12px;
+    color: white;
+    padding: 12px;
+    margin-bottom: 12px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #7b5cff;
+}
+
+.trade-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+}
+
+.filters {
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 90px;
+}
+
+.trade-columns {
+    display: grid;
+    grid-template-columns: 1fr 180px 1fr;
+    gap: 18px;
+}
+
+.trade-panel {
+    padding: 18px;
+}
+
+.panel-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: sticky;
+    top: 65px;
+    background: #14101d;
+    padding: 15px 0;
+    margin-top: -15px;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.trade-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 120px;
+    height: fit-content;
+    margin-top: 55px;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.item-card {
+    position: relative;
+    background: #1b1729;
+    border: 1px solid #2c2540;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 12px;
+    display: block;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.item-card:hover {
+    transform: translateY(-3px);
+    border-color: #5b5b5b;
+}
+
+.item-card input {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+}
+
+.item-card img, .drop-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.item-name { font-weight: 700; margin-bottom: 6px; }
+.item-name.big { font-size: 24px; }
+.item-meta { font-size: 13px; margin-bottom: 8px; }
+.item-price { font-size: 15px; color: #f7dda0; }
+
+.live-drop-feed {
+    background: #0b0b12;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    height: 70px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+    box-shadow: inset 0 -10px 15px -10px rgba(0,0,0,0.5);
+}
+
+.feed-track {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+    animation: scrollFeed 40s linear infinite; 
+}
+
+.feed-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollFeed {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.feed-item {
+    width: 100px;
+    height: 56px;
+    background: #14101d;
+    border-radius: 4px;
+    border-bottom: 2px solid #5b5b5b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    padding: 2px;
+}
+
+.feed-item:hover { background: #1b1729; }
+.feed-item img { max-width: 80%; max-height: 34px; object-fit: contain; }
+.feed-name {
+    font-size: 10px; color: #a099b0; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    width: 90%; margin-top: 2px;
+}
+
+.rarity-consumer { color: #b8b8b8; }
+.rarity-industrial { color: #7db5ff; }
+.rarity-milspec { color: #4b69ff; }
+.rarity-restricted { color: #8847ff; }
+.rarity-classified { color: #d32ce6; }
+.rarity-covert { color: #eb4b4b; }
+.rarity-special { color: #ffce63; }
+.rarity-default { color: #ffffff; }
+
+.alert {
+    background: #4b1f35;
+    color: #ffd5e4;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.alert.success {
+    background: #1d4d34;
+    color: #d6ffe6;
+}
+
+.p24 { padding: 24px; }
+.mt24 { margin-top: 24px; }
+.mb16 { margin-bottom: 16px; }
+.mb24 { margin-bottom: 24px; }
+.center { text-align: center; }
+.muted { color: #b0a8cf; }
+.balance-inline { color: #cdbff7; font-size: 18px; }
+
+.wheel-demo {
+    width: 180px; height: 180px; margin: 18px auto; border-radius: 50%;
+    background: radial-gradient(circle, #8f73ff 0%, #5b3fe5 55%, #2d2250 100%);
+    display: flex; align-items: center; justify-content: center; font-size: 54px;
+}
+
+.auth-box { max-width: 460px; margin: 50px auto; }
+.auth-box h1 { margin-bottom: 16px; }
+.auth-box label { display: block; margin: 8px 0; }
+
+@media (max-width: 1100px) {
+    .trade-layout, .trade-columns, .grid-3, .features-grid { grid-template-columns: 1fr; }
+    .hero-banner { flex-direction: column; text-align: center; gap: 30px; }
+    .hero-actions { justify-content: center; }
+}
+
+@media (max-width: 900px) {
+    .header-stats { display: none !important; }
+}
